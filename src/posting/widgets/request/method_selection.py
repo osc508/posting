@@ -78,7 +78,7 @@ The dropdown does not need to be expanded in order to select a method.
     @on(Select.Changed)
     def method_selected(self, event: Select.Changed) -> None:
         event.stop()
-        if event.value is not Select.BLANK:
+        if event.value is not Select.NULL:
             self.post_message(
                 MethodSelector.MethodChanged(value=event.value, select=self)
             )

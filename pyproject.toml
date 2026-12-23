@@ -19,7 +19,7 @@ dependencies = [
     "python-dotenv>=1.0.1,<2.0.0",
     # pinned intentionally
     "watchfiles>=0.24.0",
-    "textual[syntax]==6.1.0",
+    "textual[syntax]==8.2.8",
     "textual-autocomplete==4.0.6",
 ]
 readme = "README.md"

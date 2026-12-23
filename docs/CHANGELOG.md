@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Changed
+
+- Update to Textual 8.
+
 ## 2.11.3 [4th December 2026]
 
 ### Fixed
