@@ -967,7 +967,7 @@ wheels = [
 [[package]]
 name = "osc508"
 version = "0.1.0"
-source = { git = "https://github.com/osc508/python.git#0d5fcd6f1c6af8e26914d08aea08d542f37451e0" }
+source = { git = "https://github.com/osc508/python.git#8a2a9233042568be9a4f4d54ab3d5b8db0eaf159" }
 
 [[package]]
 name = "packaging"
