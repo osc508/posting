@@ -19,7 +19,7 @@ class RequestBodyEditor(Vertical):
 
     def compose(self) -> ComposeResult:
         with Horizontal(id="request-body-type-select-container"):
-            yield PostingSelect(
+            select = PostingSelect(
                 # These values are also referred to inside MainScreen.
                 # When we load a request, we need to set the correct
                 # value in the select.
@@ -31,6 +31,8 @@ class RequestBodyEditor(Vertical):
                 id="request-body-type-select",
                 allow_blank=False,
             )
+            select.semantic_label = "Body type"
+            yield select
         with ContentSwitcher(
             initial="no-body-label",
             id="request-body-type-content-switcher",
@@ -54,6 +56,8 @@ class RequestBodyTextArea(VariableTextArea):
     """
     For editing request bodies.
     """
+
+    semantic_label = "Request body"
 
     BINDING_GROUP_TITLE = "Request Body Text Area"
 

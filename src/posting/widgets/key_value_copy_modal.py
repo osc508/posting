@@ -55,11 +55,13 @@ class KeyValueCopyModal(ModalScreen[CopyChoice]):
     def compose(self) -> ComposeResult:
         with Vertical(classes="modal-body") as container:
             container.border_title = "Copy"
-            yield OptionList(
+            options = OptionList(
                 Option(r"Copy name    [dim]\[n][/]", id="name"),
                 Option(r"Copy value   [dim]\[v][/]", id="value"),
                 Option(r"Copy both    [dim]\[b][/]", id="both"),
             )
+            options.semantic_label = "Copy"
+            yield options
 
     def on_mount(self) -> None:
         self.query_one(OptionList).focus()

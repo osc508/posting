@@ -2,6 +2,8 @@ from posting.widgets.datatable import PostingDataTable
 
 
 class ResponseHeadersTable(PostingDataTable):
+    semantic_label = "Response headers"
+
     def on_mount(self) -> None:
         self.show_header = False
         self.cursor_type = "row"

@@ -36,6 +36,8 @@ def build_rows(
 
 
 class VariablesTable(PostingDataTable):
+    semantic_label = "Variables"
+
     BINDINGS = [
         Binding("c,y", "copy_cell", "Copy value"),
         Binding("$", "copy_reference", "Copy $NAME"),

@@ -6,6 +6,8 @@ from textual.app import ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
+from textual.semantics import Element
+from textual.visual import visualize
 from textual.widgets import Button, Static
 
 
@@ -62,6 +64,11 @@ class ConfirmationModal(ModalScreen[bool]):
         self._bindings.bind("escape", "screen.dismiss(False)")
         if self.auto_focus is not None:
             self.query_one(f"#{self.auto_focus}-button").focus()
+
+    def get_semantics(self) -> Element:
+        # The focus is on a button, so the question has to be part of the dialog itself.
+        message = " ".join(str(visualize(self, self.message)).split())
+        return Element("alertdialog", label="Confirm", description=message)
 
     def compose(self) -> ComposeResult:
         with Vertical(id="confirmation-screen", classes="modal-body") as container:

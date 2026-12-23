@@ -5,12 +5,15 @@ from textual.binding import Binding
 from textual.containers import Center
 from textual.screen import ModalScreen
 from textual.widget import Widget
-from textual.widgets import Label
+from textual.widgets import Label, Tab
 import asyncio
 import time
 
 if TYPE_CHECKING:
     from posting.jumper import Jumper
+
+
+RESPONSE_TAB_PREFIX = "--content-tab-response-"
 
 
 class JumpOverlay(ModalScreen[str | Widget | None]):
@@ -24,6 +27,8 @@ class JumpOverlay(ModalScreen[str | Widget | None]):
         background: black 25%;
     }
     """
+
+    semantic_label = "Jump to, press a key"
 
     BINDINGS = [
         Binding("escape", "dismiss_overlay", "Dismiss", show=False),
@@ -104,11 +109,24 @@ class JumpOverlay(ModalScreen[str | Widget | None]):
         self.overlays = self.jumper.get_overlays()
         self.keys_to_widgets = {v.key: v.widget for v in self.overlays.values()}
 
+    def _get_target_name(self, target: str | Widget) -> str:
+        """Name a jump target for assistive technology.
+
+        On screen, the keys are drawn on top of what they jump to.
+        """
+        if isinstance(target, str):
+            target = self.jumper.screen.query_one(f"#{target}")
+        if isinstance(target, Tab):
+            in_response = (target.id or "").startswith(RESPONSE_TAB_PREFIX)
+            return f"{'Response ' if in_response else ''}{target.label_text} tab"
+        return target.semantic_label or type(target).__name__
+
     def compose(self) -> ComposeResult:
         self._sync()
         for offset, jump_info in self.overlays.items():
-            key, _widget = jump_info
+            key, widget = jump_info
             label = Label(key, classes="textual-jump-label")
+            label.semantic_label = f"{key}, {self._get_target_name(widget)}"
             x, y = offset
             label.styles.margin = y, x
             yield label

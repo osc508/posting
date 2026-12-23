@@ -9,7 +9,9 @@ from posting.widgets.datatable import PostingDataTable
 class CookiesSection(Vertical):
     def compose(self) -> ComposeResult:
         yield CenterMiddle(Label("No cookies"), id="empty-message")
-        yield PostingDataTable(id="cookies-table")
+        table = PostingDataTable(id="cookies-table")
+        table.semantic_label = "Cookies"
+        yield table
 
     def on_mount(self) -> None:
         self.table.show_header = False

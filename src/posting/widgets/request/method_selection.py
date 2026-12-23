@@ -24,6 +24,8 @@ The dropdown does not need to be expanded in order to select a method.
 
     BINDING_GROUP_TITLE = "HTTP Method Selector"
 
+    semantic_label = "Method"
+
     BINDINGS = [
         Binding("g,G", "select_method('GET')", "GET", show=False),
         Binding("p,P", "select_method('POST')", "POST", show=False),

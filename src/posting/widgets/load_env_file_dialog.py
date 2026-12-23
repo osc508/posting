@@ -275,10 +275,12 @@ class LoadEnvFileDialog(ModalScreen[str | None]):
         with Vertical(classes="modal-body") as container:
             container.border_title = "Load Environment File"
             yield Static("Enter a path to an environment file:")
-            yield PostingInput(
+            env_input = PostingInput(
                 placeholder=".env, path/to/file.env, ~/posting.env",
                 id="env-input",
             )
+            env_input.semantic_label = "Path to an environment file"
+            yield env_input
             yield Static(
                 "Press \\[down] or type for suggestions",
                 id="env-help-text",

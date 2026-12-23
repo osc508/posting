@@ -41,6 +41,8 @@ class UrlInput(PostingInput):
     The URL input.
     """
 
+    semantic_label = "URL"
+
     help = HelpData(
         "Address Bar",
         """\

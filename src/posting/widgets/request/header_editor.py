@@ -250,6 +250,8 @@ class HeadersTable(PostingDataTable):
     The headers table.
     """
 
+    semantic_label = "Headers"
+
     help = HelpData(
         title="Headers Table",
         description="""\

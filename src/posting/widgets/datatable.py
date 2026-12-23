@@ -12,6 +12,7 @@ from textual.filter import DimFilter
 from textual.markup import escape
 from textual.message import Message
 from textual.message_pump import MessagePump
+from textual.semantics import Element
 from textual.strip import Strip
 from textual.widgets import DataTable
 from textual.widgets.data_table import CellDoesNotExist, CellKey, RowKey
@@ -297,6 +298,23 @@ PostingDataTable {
             return True
         else:
             return checkbox.checked
+
+    def get_semantics(self) -> Element | None:
+        """Describe the table, with words for the checkboxes that turn rows on and off."""
+        table = super().get_semantics()
+        if table is None or not self.row_disable:
+            return table
+        for row in table.children:
+            if row.row is None or row.label is None:
+                continue
+            checkbox = self.ordered_rows[row.row].label
+            if not isinstance(checkbox, PostingDataTable.Checkbox):
+                continue
+            if checkbox.checked:
+                row.label = row.label.removeprefix(f"{checkbox.plain}, ")
+            else:
+                row.label += ", disabled"
+        return table
 
     def render_line(self, y: int) -> Strip:
         strip = super().render_line(y)

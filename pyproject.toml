@@ -69,6 +69,10 @@ docs = [
 ]
 
 
+[tool.uv.sources]
+textual = { git = "https://github.com/osc508/textual.git", branch = "osc508" }
+textual-autocomplete = { git = "https://github.com/osc508/textual-autocomplete.git", branch = "osc508" }
+
 [tool.hatch.metadata]
 allow-direct-references = true
 
