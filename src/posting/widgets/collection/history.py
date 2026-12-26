@@ -22,6 +22,8 @@ from posting.widgets.confirmation import ConfirmationModal
 
 
 class HistoryList(OptionList):
+    semantic_label = "History"
+
     BINDING_GROUP_TITLE = "History"
     help = HelpData(
         title="History",

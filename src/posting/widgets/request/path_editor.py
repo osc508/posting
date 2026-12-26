@@ -21,6 +21,8 @@ class PathParamsTable(PostingDataTable):
     Rows are controlled by the URL. Users cannot add or remove rows manually.
     """
 
+    semantic_label = "Path parameters"
+
     @dataclass
     class PathParamJumpRequestedFromPathParamsTable(Message):
         name: str

@@ -5,12 +5,20 @@ from textual.binding import Binding
 from textual.containers import Center
 from textual.screen import ModalScreen
 from textual.widget import Widget
-from textual.widgets import Label
+from textual.widgets import Label, Tab
 import asyncio
 import time
 
 if TYPE_CHECKING:
+    from textual.semantics import Element
+
     from posting.jumper import Jumper
+
+
+RESPONSE_TAB_PREFIX = "--content-tab-response-"
+
+MAIN_TARGETS = ("Method", "URL", "Requests", "Body tab", "Response Body tab")
+"""The jump targets that a screen reader says when the overlay opens."""
 
 
 class JumpOverlay(ModalScreen[str | Widget | None]):
@@ -24,6 +32,8 @@ class JumpOverlay(ModalScreen[str | Widget | None]):
         background: black 25%;
     }
     """
+
+    semantic_label = "Jump to, press a key"
 
     BINDINGS = [
         Binding("escape", "dismiss_overlay", "Dismiss", show=False),
@@ -104,11 +114,41 @@ class JumpOverlay(ModalScreen[str | Widget | None]):
         self.overlays = self.jumper.get_overlays()
         self.keys_to_widgets = {v.key: v.widget for v in self.overlays.values()}
 
+    def _get_target_name(self, target: str | Widget) -> str:
+        """Name a jump target for assistive technology.
+
+        On screen, the keys are drawn on top of what they jump to.
+        """
+        if isinstance(target, str):
+            target = self.jumper.screen.query_one(f"#{target}")
+        if isinstance(target, Tab):
+            in_response = (target.id or "").startswith(RESPONSE_TAB_PREFIX)
+            return f"{'Response ' if in_response else ''}{target.label_text} tab"
+        # Versions of Textual that can't describe widgets have no `semantic_label`.
+        return getattr(target, "semantic_label", None) or type(target).__name__
+
+    def get_semantics(self) -> "Element":
+        # Only versions of Textual that can describe widgets have this module, and call this.
+        from textual.semantics import Element
+
+        # The focus stays on the overlay, so a screen reader doesn't read the keys by itself.
+        # Reading all of them takes a quarter of a minute, so this has the first few.
+        # The others are in the labels.
+        main = [
+            f"{info.key}, {name}"
+            for info in self.overlays.values()
+            if (name := self._get_target_name(info.widget)) in MAIN_TARGETS
+        ]
+        return Element(
+            "dialog", label=self.semantic_label, description=". ".join(main) or None
+        )
+
     def compose(self) -> ComposeResult:
         self._sync()
         for offset, jump_info in self.overlays.items():
-            key, _widget = jump_info
+            key, widget = jump_info
             label = Label(key, classes="textual-jump-label")
+            label.semantic_label = f"{key}, {self._get_target_name(widget)}"
             x, y = offset
             label.styles.margin = y, x
             yield label

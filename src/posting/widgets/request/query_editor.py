@@ -15,6 +15,8 @@ class ParamsTable(PostingDataTable):
     The parameters table.
     """
 
+    semantic_label = "Query parameters"
+
     BINDINGS = [
         Binding("backspace", action="remove_row", description="Remove row"),
         Binding("space", action="toggle_row", description="Toggle row"),

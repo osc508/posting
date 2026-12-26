@@ -1,5 +1,13 @@
 ## Unreleased
 
+### Added
+
+- Describe the screen to screen readers, in terminals that support [OSC 508](https://github.com/osc508/spec).
+
+### Changed
+
+- Update to Textual 8.
+
 ## 2.11.3 [4th December 2026]
 
 ### Fixed

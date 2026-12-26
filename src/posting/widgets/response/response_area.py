@@ -16,7 +16,7 @@ from posting.widgets.response.response_headers import ResponseHeadersTable
 from textual.app import ComposeResult
 from textual.containers import Vertical
 from textual.reactive import Reactive, reactive
-from textual.widgets import Static, TabPane
+from textual.widgets import Static, Tab, TabPane
 from textual.widgets._tabbed_content import ContentTabs
 
 
@@ -54,6 +54,10 @@ class ResponseArea(Vertical):
         self._latest_response: httpx.Response | None = None
         self.add_class("section")
         self.app.theme_changed_signal.subscribe(self, self.on_theme_change)
+        # The request has tabs with the same names. Screen readers often leave out the group
+        # that a tab is in, so its name has to say which of the two it is.
+        for tab in self.query(Tab):
+            tab.semantic_label = f"Response {tab.label_text}"
 
     def compose(self) -> ComposeResult:
         yield Static(id="response-history-info")

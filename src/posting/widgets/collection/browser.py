@@ -42,6 +42,8 @@ CollectionNode = Union[Collection, RequestModel]
 
 
 class CollectionTree(PostingTree[CollectionNode]):
+    semantic_label = "Requests"
+
     help = HelpData(
         title="Collection Browser",
         description="""\
@@ -215,6 +217,15 @@ Sub-collections cannot be deleted from the UI yet.
             node_label,
             style=open_style,
         )
+        return text
+
+    def get_node_text(self, node: TreeNode[CollectionNode]) -> str:
+        """Describe a node to assistive technology, with what `render_label` adds to it."""
+        text = super().get_node_text(node).removesuffix(SUFFIX)
+        if isinstance(node.data, RequestModel):
+            text = f"{node.data.method} {text}"
+        if node is self.currently_open:
+            text += ", open"
         return text
 
     def scroll_to_line(self, line: int, animate: bool = False) -> None:

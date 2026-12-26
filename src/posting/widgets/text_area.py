@@ -98,13 +98,15 @@ class TextAreaFooter(Horizontal):
             yield Label("1:1", id="location-label")
             read_only = "read-only" if self.read_only else ""
             yield Label(read_only, id="rw-label", classes=read_only)
-            yield PostingSelect(
+            select = PostingSelect(
                 prompt="Content type",
                 value=self.language,
                 allow_blank=False,
                 options=[("JSON", "json"), ("HTML", "html"), ("Text", None)],
                 id="content-type-select",
             ).data_bind(value=TextAreaFooter.language)
+            select.semantic_label = "Content type"
+            yield select
             yield Checkbox(
                 label="Wrap",
                 value=self.soft_wrap,

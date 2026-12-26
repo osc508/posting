@@ -19,7 +19,7 @@ dependencies = [
     "python-dotenv>=1.0.1,<2.0.0",
     # pinned intentionally
     "watchfiles>=0.24.0",
-    "textual[syntax]==6.1.0",
+    "textual[syntax]==8.2.8",
     "textual-autocomplete==4.0.6",
 ]
 readme = "README.md"
@@ -68,6 +68,10 @@ docs = [
     "mkdocs-material>=9.5.30",
 ]
 
+
+[tool.uv.sources]
+textual = { git = "https://github.com/osc508/textual.git", branch = "osc508" }
+textual-autocomplete = { git = "https://github.com/osc508/textual-autocomplete.git", branch = "osc508" }
 
 [tool.hatch.metadata]
 allow-direct-references = true

@@ -10,6 +10,8 @@ class ResponseTextArea(ReadOnlyTextArea):
     For displaying responses.
     """
 
+    semantic_label = "Response body"
+
     help = HelpData(
         title="Response Body Text Area",
         description="""\

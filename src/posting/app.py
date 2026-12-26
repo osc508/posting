@@ -566,6 +566,11 @@ class MainScreen(Screen[None]):
         self.url_bar.response_reason_phrase = event.response.reason_phrase
         self.cookies.update(event.response.cookies)
         self.response_trace.trace_complete()
+        # Versions of Textual that can't describe widgets have no `announce`.
+        if announce := getattr(self.app, "announce", None):
+            announce(
+                f"Response {event.response.status_code} {event.response.reason_phrase}"
+            )
 
         if self.settings.history.enabled:
             try:

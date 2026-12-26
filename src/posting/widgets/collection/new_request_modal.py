@@ -136,7 +136,7 @@ class NewRequestModal(ModalScreen[NewRequestData | None]):
                     "Must not be empty", id="title-error-label", classes="error-label"
                 )
 
-            yield PostingInput(
+            title_input = PostingInput(
                 self._initial_title,
                 placeholder="Enter a title",
                 validators=[
@@ -144,6 +144,8 @@ class NewRequestModal(ModalScreen[NewRequestData | None]):
                 ],
                 id="title-input",
             )
+            title_input.semantic_label = "Title"
+            yield title_input
 
             with Horizontal(classes="form-label-row"):
                 yield Label("File name [dim]optional[/]")
@@ -160,6 +162,7 @@ class NewRequestModal(ModalScreen[NewRequestData | None]):
                 # Empty is valid, because we'll generate a filename if the user leaves
                 # the file name input blank.
                 filename_input.valid_empty = True
+                filename_input.semantic_label = "File name, optional"
                 yield filename_input
                 yield Label(".posting.yaml", id="file-suffix-label")
 
@@ -176,12 +179,14 @@ class NewRequestModal(ModalScreen[NewRequestData | None]):
                     "Not valid", id="directory-error-label", classes="error-label"
                 )
 
-            yield PostingInput(
+            directory_input = PostingInput(
                 self._initial_directory,
                 placeholder="Enter a path to save the request to",
                 id="directory-input",
                 validators=[DirectoryValidator()],
             )
+            directory_input.semantic_label = "Path in collection"
+            yield directory_input
 
             yield Button.success("Create request", id="create-button")
 
