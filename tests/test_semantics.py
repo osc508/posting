@@ -115,6 +115,7 @@ async def test_response_is_announced(app, monkeypatch):
             'group "Response 404 Not Found" (38.00B in 42.00ms)'
         ]
         assert starting(lines, 'textbox "Response body"')
+        assert starting(lines, 'tab "Body"') and starting(lines, 'tab "Response Body"')
 
 
 async def test_confirmation(app):
@@ -134,6 +135,9 @@ async def test_jump_mode_names_its_targets(app):
         await pilot.press("ctrl+o")
         await pilot.pause()
         lines = describe(app)
-        assert lines[1] == 'dialog "Jump to, press a key" *'
+        assert lines[1] == (
+            'dialog "Jump to, press a key" '
+            "(1, Method. 2, URL. tab, Requests. w, Body tab. a, Response Body tab) *"
+        )
         for name in "1, Method", "tab, Requests", "w, Body tab", "a, Response Body tab":
             assert f'text "{name}"' in lines
