@@ -1,14 +1,18 @@
 """A modal screen for confirming a destructive action."""
 
-from typing import Literal
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Literal
 from textual import on
 from textual.app import ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
-from textual.semantics import Element
 from textual.visual import visualize
 from textual.widgets import Button, Static
+
+if TYPE_CHECKING:
+    from textual.semantics import Element
 
 
 class ConfirmationModal(ModalScreen[bool]):
@@ -66,6 +70,9 @@ class ConfirmationModal(ModalScreen[bool]):
             self.query_one(f"#{self.auto_focus}-button").focus()
 
     def get_semantics(self) -> Element:
+        # Only versions of Textual that can describe widgets have this module, and call this.
+        from textual.semantics import Element
+
         # The focus is on a button, so the question has to be part of the dialog itself.
         message = " ".join(str(visualize(self, self.message)).split())
         return Element("alertdialog", label="Confirm", description=message)

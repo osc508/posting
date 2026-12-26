@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Self
+from typing import TYPE_CHECKING, Any, Iterable, Self
 
 from rich.style import Style
 from rich.text import Text
@@ -12,12 +12,14 @@ from textual.filter import DimFilter
 from textual.markup import escape
 from textual.message import Message
 from textual.message_pump import MessagePump
-from textual.semantics import Element
 from textual.strip import Strip
 from textual.widgets import DataTable
 from textual.widgets.data_table import CellDoesNotExist, CellKey, RowKey
 
 from posting.widgets.key_value_copy_modal import CopyChoice, KeyValueCopyModal
+
+if TYPE_CHECKING:
+    from textual.semantics import Element
 
 try:
     import pyperclip
@@ -299,7 +301,7 @@ PostingDataTable {
         else:
             return checkbox.checked
 
-    def get_semantics(self) -> Element | None:
+    def get_semantics(self) -> "Element | None":
         """Describe the table, with words for the checkboxes that turn rows on and off."""
         table = super().get_semantics()
         if table is None or not self.row_disable:

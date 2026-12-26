@@ -119,7 +119,8 @@ class JumpOverlay(ModalScreen[str | Widget | None]):
         if isinstance(target, Tab):
             in_response = (target.id or "").startswith(RESPONSE_TAB_PREFIX)
             return f"{'Response ' if in_response else ''}{target.label_text} tab"
-        return target.semantic_label or type(target).__name__
+        # Versions of Textual that can't describe widgets have no `semantic_label`.
+        return getattr(target, "semantic_label", None) or type(target).__name__
 
     def compose(self) -> ComposeResult:
         self._sync()

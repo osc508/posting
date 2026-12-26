@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import osc508
 import pytest
 from test_history_ui import saved_response
 from test_snapshots import SAMPLE_COLLECTIONS
@@ -12,6 +11,11 @@ from textual.pilot import Pilot
 from posting.__main__ import make_posting
 from posting.messages import HttpResponseReceived
 from posting.widgets.request.header_editor import HeadersTable
+
+pytest.importorskip(
+    "textual.semantics", reason="this version of Textual can't describe widgets"
+)
+import osc508  # noqa: E402
 
 ENV = Path(__file__).parent / "sample-envs" / "sample_base.env"
 
